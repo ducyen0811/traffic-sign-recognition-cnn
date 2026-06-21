@@ -27,6 +27,14 @@ IMAGE_EXTENSIONS = {".ppm", ".png", ".jpg", ".jpeg", ".bmp", ".webp"}
 DEFAULT_MODEL_PATH = Path("trafficsign_model.keras")
 EXTERNAL_IMAGES_DIR = Path("external_images")
 
+
+def configure_console_utf8() -> None:
+    """Allow Vietnamese text to render in Windows terminals."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(encoding="utf-8", errors="replace")
+
 # Official GTSRB class order (0-42), followed by project-specific classes.
 CLASS_NAMES = (
     "Speed limit (20 km/h)", "Speed limit (30 km/h)",
@@ -48,8 +56,80 @@ CLASS_NAMES = (
     "Roundabout mandatory", "End of no passing",
     "End of no passing for vehicles over 3.5 t",
     "No right turn",
+    # Vietnamese classes imported from archive.zip.
+    "[VN] Pedestrian Crossing", "[VN] Equal-level Intersection",
+    "[VN] No Entry", "[VN] Right Turn Only", "[VN] Intersection",
+    "[VN] Intersection with a non-priority road",
+    "[VN] Danger zone on the left", "[VN] No Left Turn", "[VN] Bus Stop",
+    "[VN] Roundabout", "[VN] No Stopping and No Parking",
+    "[VN] U-Turn Allowed", "[VN] Lane Allocation", "[VN] Slow Down",
+    "[VN] No Trucks Allowed", "[VN] Narrow Road on the Right",
+    "[VN] Height Limit", "[VN] No U-Turn",
+    "[VN] No Passenger Cars and Trucks", "[VN] No U-Turn and No Right Turn",
+    "[VN] No Cars Allowed", "[VN] Narrow Road on the Left",
+    "[VN] Uneven Road", "[VN] No Two or Three-wheeled Vehicles",
+    "[VN] Customs Checkpoint", "[VN] Motorcycles Only",
+    "[VN] Obstacle on the Road", "[VN] Children Present",
+    "[VN] Trucks and Containers", "[VN] No Motorcycles Allowed",
+    "[VN] Trucks Only", "[VN] Road with Surveillance Camera",
+    "[VN] Double curve first to right",
+    "[VN] No Containers Allowed", "[VN] No Left or Right Turn",
+    "[VN] No Straight and Right Turn", "[VN] Intersection with T-Junction",
+    "[VN] Speed limit (50 km/h)", "[VN] Speed limit (60 km/h)",
+    "[VN] Speed limit (80 km/h)", "[VN] Speed limit (40 km/h)",
+    "[VN] Left Turn Only", "[VN] Low Clearance", "[VN] Other Danger",
+    "[VN] One-way Street", "[VN] No Parking", "[VN] No U-Turn for Cars",
+    "[VN] Level Crossing with Barriers", "[VN] No U-Turn and No Left Turn",
+    "[VN] Danger zone on the right", "[VN] Obstacle ahead - pass on the right",
 )
 NUM_CATEGORIES = len(CLASS_NAMES)
+
+# Vietnamese display names in exactly the same class-ID order as CLASS_NAMES.
+CLASS_NAMES_VI = (
+    "Giới hạn tốc độ (20 km/h)", "Giới hạn tốc độ (30 km/h)",
+    "Giới hạn tốc độ (50 km/h)", "Giới hạn tốc độ (60 km/h)",
+    "Giới hạn tốc độ (70 km/h)", "Giới hạn tốc độ (80 km/h)",
+    "Hết giới hạn tốc độ (80 km/h)", "Giới hạn tốc độ (100 km/h)",
+    "Giới hạn tốc độ (120 km/h)", "Cấm vượt",
+    "Cấm xe trên 3,5 tấn vượt", "Quyền ưu tiên tại giao lộ tiếp theo",
+    "Đường ưu tiên", "Nhường đường", "Dừng lại", "Cấm phương tiện",
+    "Cấm xe trên 3,5 tấn", "Cấm đi ngược chiều", "Nguy hiểm khác",
+    "Chỗ ngoặt nguy hiểm bên trái", "Chỗ ngoặt nguy hiểm bên phải",
+    "Nhiều chỗ ngoặt nguy hiểm", "Đường gồ ghề", "Đường trơn",
+    "Đường bị thu hẹp bên phải", "Công trường", "Đèn tín hiệu",
+    "Người đi bộ", "Trẻ em", "Xe đạp", "Cẩn thận băng tuyết",
+    "Động vật hoang dã", "Hết mọi giới hạn tốc độ và cấm vượt",
+    "Chỉ được rẽ phải", "Chỉ được rẽ trái", "Chỉ được đi thẳng",
+    "Chỉ được đi thẳng hoặc rẽ phải", "Chỉ được đi thẳng hoặc rẽ trái",
+    "Đi bên phải", "Đi bên trái", "Vòng xuyến", "Hết cấm vượt",
+    "Hết cấm vượt đối với xe trên 3,5 tấn", "Cấm rẽ phải",
+    "Đường người đi bộ cắt ngang", "Đường giao nhau đồng cấp",
+    "Cấm đi ngược chiều", "Phải đi vòng sang bên phải",
+    "Giao nhau với đường đồng cấp", "Giao nhau với đường không ưu tiên",
+    "Chỗ ngoặt nguy hiểm bên trái", "Cấm rẽ trái", "Bến xe buýt",
+    "Nơi giao nhau chạy theo vòng xuyến", "Cấm dừng và đỗ xe",
+    "Chỗ quay xe", "Biển gộp làn đường theo phương tiện", "Đi chậm",
+    "Cấm xe tải", "Đường bị thu hẹp bên phải", "Giới hạn chiều cao",
+    "Cấm quay đầu", "Cấm ô tô khách và ô tô tải",
+    "Cấm rẽ phải và quay đầu", "Cấm ô tô", "Đường bị thu hẹp bên trái",
+    "Gồ giảm tốc phía trước", "Cấm xe hai và ba bánh", "Trạm kiểm tra",
+    "Chỉ dành cho xe máy", "Chướng ngại vật phía trước", "Trẻ em",
+    "Xe tải và xe công trình", "Cấm mô tô và xe máy",
+    "Chỉ dành cho xe tải", "Đường có camera giám sát",
+    "Nhiều chỗ ngoặt liên tiếp, chỗ đầu tiên sang phải",
+    "Cấm xe sơ-mi rơ-moóc", "Cấm rẽ trái và phải",
+    "Cấm đi thẳng và rẽ phải", "Đường giao nhau chữ T bên trái",
+    "Giới hạn tốc độ (50 km/h)", "Giới hạn tốc độ (60 km/h)",
+    "Giới hạn tốc độ (80 km/h)", "Giới hạn tốc độ (40 km/h)",
+    "Chỉ được rẽ trái", "Chiều cao tĩnh không thực tế", "Nguy hiểm khác",
+    "Đường một chiều", "Cấm đỗ xe", "Cấm ô tô quay đầu",
+    "Giao nhau với đường sắt có rào chắn", "Cấm rẽ trái và quay đầu",
+    "Chỗ ngoặt nguy hiểm bên phải",
+    "Chú ý chướng ngại vật - vòng tránh sang bên phải",
+)
+
+if len(CLASS_NAMES_VI) != NUM_CATEGORIES:
+    raise RuntimeError("Vietnamese class-name list does not match model classes")
 
 
 def parse_args() -> argparse.Namespace:
@@ -219,6 +299,7 @@ def predict_image(
     confidence_threshold: float = DEFAULT_CONFIDENCE_THRESHOLD,
 ) -> tuple[int, float]:
     """Classify one external image and print the three most likely classes."""
+    configure_console_utf8()
     path = Path(image_path)
     image = read_image(path)
     if image is None:
@@ -235,23 +316,26 @@ def predict_image(
         )
     top_indices = np.argsort(probabilities)[-3:][::-1]
 
-    print(f"\nPrediction for {path}:")
+    print(f"\nKết quả dự đoán cho {path}:")
     for rank, index in enumerate(top_indices, start=1):
-        print(f"  {rank}. [{index:02d}] {CLASS_NAMES[index]}: {probabilities[index]:.2%}")
+        print(
+            f"  {rank}. [{index:02d}] {CLASS_NAMES_VI[index]}: "
+            f"{probabilities[index]:.2%}"
+        )
 
     best = int(top_indices[0])
     confidence = float(probabilities[best])
     accepted = confidence >= confidence_threshold
-    result_name = CLASS_NAMES[best] if accepted else "Unknown / low confidence"
+    result_name = CLASS_NAMES_VI[best] if accepted else "Không xác định / độ tin cậy thấp"
     if not accepted:
         print(
-            f"  => Unknown: best confidence {confidence:.2%} is below "
-            f"the {confidence_threshold:.0%} threshold."
+            f"  => Không xác định: độ tin cậy cao nhất {confidence:.2%} thấp hơn "
+            f"ngưỡng {confidence_threshold:.0%}."
         )
     if show:
         title = f"{result_name} ({confidence:.2%})"
         cv2.imshow(title, image)
-        print("Press any key in the image window to close it.")
+        print("Nhấn phím bất kỳ trong cửa sổ ảnh để đóng.")
         cv2.waitKey(0)
         cv2.destroyAllWindows()
     return (best if accepted else -1), confidence
@@ -351,6 +435,7 @@ def run_quick_prediction() -> None:
 
 
 def main() -> None:
+    configure_console_utf8()
     try:
         # Clicking Run in an IDE supplies no command-line arguments.
         if len(sys.argv) == 1:

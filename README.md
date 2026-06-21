@@ -28,6 +28,18 @@ Nhấn một phím trong cửa sổ ảnh để đóng kết quả.
 
 ## Huấn luyện
 
+### Thêm dữ liệu biển báo Việt Nam
+
+`archive.zip` là dữ liệu YOLO. Chuyển bounding box thành ảnh crop và gộp với
+GTSRB bằng lệnh:
+
+```powershell
+python import_vietnam_dataset.py archive.zip gtsrb
+```
+
+Lớp `No right turn` của Việt Nam được gộp vào lớp 43; các lớp Việt Nam còn lại
+được thêm sau GTSRB. Cần huấn luyện lại model sau khi import.
+
 Dữ liệu phải nằm trong các thư mục lớp `gtsrb/0`, `gtsrb/1`, ... Hiện lớp tùy chỉnh
 `43` là `No right turn` và cần ảnh đã crop sát biển báo trong `gtsrb/43`.
 
